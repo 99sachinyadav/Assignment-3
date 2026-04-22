@@ -20,6 +20,19 @@ const taskSchema = new mongoose.Schema(
       enum: ['pending', 'completed'],
       default: 'pending',
     },
+    category: {
+      type: String,
+      trim: true,
+      default: 'General'
+    },
+    tags: {
+      type: [String],
+      default: []
+    },
+    reminderSent: {
+      type: Boolean,
+      default: false
+    },
     // This connects the MongoDB Task to the PostgreSQL User.
     // We just store the integer ID of the Postgres user here.
     userId: {

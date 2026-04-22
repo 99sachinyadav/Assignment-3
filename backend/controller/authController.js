@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { createUser, findUserByEmail, findUserById } from '../models/User.js';
+import { formatDateTime } from '../utils/dateTime.js';
 
 // Helper function to generate JWT Token
 const generateToken = (id) => {
@@ -86,7 +87,7 @@ const getProfile = async (req, res) => {
         id: user.id,
         name: user.name,
         email: user.email,
-        createdAt: user.created_at,
+        createdAt: formatDateTime(user.created_at),
       });
     } else {
       res.status(404);

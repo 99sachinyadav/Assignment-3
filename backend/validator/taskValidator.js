@@ -11,6 +11,8 @@ const createTaskSchema = Joi.object({
     'date.format': 'Due date must be a valid ISO date',
   }),
   status: Joi.string().valid('pending', 'completed').optional(),
+  category: Joi.string().optional(),
+  tags: Joi.array().items(Joi.string()).optional(),
 });
 
 const updateTaskSchema = Joi.object({
@@ -18,6 +20,8 @@ const updateTaskSchema = Joi.object({
   description: Joi.string().optional().allow(''),
   dueDate: Joi.date().iso().optional(),
   status: Joi.string().valid('pending', 'completed').optional(),
+  category: Joi.string().optional(),
+  tags: Joi.array().items(Joi.string()).optional(),
 }).min(1).messages({
   'object.min': 'You must provide at least one field to update',
 });
